@@ -188,6 +188,12 @@
     <Compile Include="3.RO\ROUpdateGia.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="3.RO\ROUPDATE_NGAY_NT.designer.vb">
+      <DependentUpon>ROUPDATE_NGAY_NT.vb</DependentUpon>
+    </Compile>
+    <Compile Include="3.RO\ROUPDATE_NGAY_NT.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="3.RO\ROUPDL.designer.vb">
       <DependentUpon>ROUPDL.vb</DependentUpon>
     </Compile>
@@ -251,6 +257,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="3.RO\ROUpdateGia.resx">
       <DependentUpon>ROUpdateGia.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3.RO\ROUPDATE_NGAY_NT.resx">
+      <DependentUpon>ROUPDATE_NGAY_NT.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="3.RO\ROUPDL.resx">
       <DependentUpon>ROUPDL.vb</DependentUpon>

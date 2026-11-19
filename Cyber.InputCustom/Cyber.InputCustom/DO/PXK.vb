@@ -515,6 +515,9 @@ Public Class PXK
         If DsTmpDetal.Tables(2).Columns.Contains("Ong_Ba") Then txtOng_ba.Text = DsTmpDetal.Tables(2).Rows(0).Item("Ong_Ba")
         If DsTmpDetal.Tables(2).Columns.Contains("Ma_Xe") Then TxtMa_Xe.Text = DsTmpDetal.Tables(2).Rows(0).Item("Ma_Xe")
         If DsTmpDetal.Tables(2).Columns.Contains("So_Ct") Then txtSo_ct.Text = DsTmpDetal.Tables(2).Rows(0).Item("So_Ct")
+        If DsTmpDetal.Tables(2).Columns.Contains("Dien_giai") Then txtDien_giai.Text = DsTmpDetal.Tables(2).Rows(0).Item("Dien_giai")
+
+
         DsTmpDetal.Dispose()
 
         UpdateList()
