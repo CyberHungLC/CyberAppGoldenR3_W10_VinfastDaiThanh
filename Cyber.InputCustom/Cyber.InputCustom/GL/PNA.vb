@@ -1186,9 +1186,6 @@ Public Class PNA
         Dim nT_TT As Decimal = 0
         Dim nT_So_Luong As Decimal = 0
 
-        Dim nT_Thue As Decimal = 0
-        Dim nT_Thue_NT As Decimal = 0
-
         Dim nTy_Gia As Decimal = TxtTy_Gia.Double
 
         For iRow As Integer = 0 To Dv_DetailTmp.Count - 1
@@ -1199,9 +1196,6 @@ Public Class PNA
             nT_CP = nT_CP + Dv_DetailTmp.Item(iRow).Item("CP")
 
             nT_So_Luong = nT_So_Luong + Dv_DetailTmp.Item(iRow).Item("So_Luong")
-
-            nT_Thue = nT_Thue + Dv_DetailTmp.Item(iRow).Item("Thue")
-            nT_Thue_NT = nT_Thue_NT + Dv_DetailTmp.Item(iRow).Item("Thue_nt")
         Next
 
         If ChkSua_CP.Checked Then
@@ -1227,13 +1221,9 @@ Public Class PNA
         TxtT_Tien_NT.Double = nT_Tien_NT
         TxtT_Tien.Double = nT_Tien
 
-        V_Tinh_Thue_CK()
-        TxtT_Thue.Double = nT_Thue
-        TxtT_thue_NT.Double = nT_Thue_NT
-
         '----------------------------------------------------------------------
-        nT_Thue_NT = TxtT_thue_NT.Double
-        nT_Thue = TxtT_Thue.Double
+        Dim nT_Thue_NT As Decimal = TxtT_thue_NT.Double
+        Dim nT_Thue As Decimal = TxtT_Thue.Double
 
         nT_TT_NT = nT_Tien_NT + nT_Thue_NT
         nT_TT = nT_Tien + nT_Thue
@@ -1253,27 +1243,26 @@ Public Class PNA
         If ChkSua_CP.Checked Then TxtT_CP.Double = CyberSupport.V_Round(TxtT_CP_NT.Double * nTy_Gia, M_R_TIEN)
         V_Phan_Bo_CP()
         '--------------------------------Tinh Thue
-        ''HIEPTV 18/05/2024 đóng lại để sửa nhiều thuế
-        ''If Not ChkSua_Thue.Checked Then
-        ''    nTien_Hang_NT = TxtT_Tien_NT0.Double
-        ''    nTien_Hang = TxtT_Tien0.Double
-        ''    If ChkSua_Thue_CP.Checked Then nTien_Hang_NT = nTien_Hang_NT + TxtT_CP_NT.Text
-        ''    If ChkSua_Thue_CP.Checked Then nTien_Hang = nTien_Hang + TxtT_CP.Text
+        If Not ChkSua_Thue.Checked Then
+            nTien_Hang_NT = TxtT_Tien_NT0.Double
+            nTien_Hang = TxtT_Tien0.Double
+            If ChkSua_Thue_CP.Checked Then nTien_Hang_NT = nTien_Hang_NT + TxtT_CP_NT.Text
+            If ChkSua_Thue_CP.Checked Then nTien_Hang = nTien_Hang + TxtT_CP.Text
+            nT_Thue_Nt = CyberSupport.V_Round(nTien_Hang_NT * nThue_Suat / 100, M_R_TIEN_NT)
+            nT_Thue = CyberSupport.V_Round(nTien_Hang * nThue_Suat / 100, M_R_TIEN_NT)
+            TxtT_thue_NT.Double = nT_Thue_Nt
+            TxtT_Thue.Double = nT_Thue
+        Else
+            nT_Thue_Nt = 0
+            nT_Thue = 0
+            For i As Integer = 0 To Dt_DetailVaTTmp.Rows.Count - 1
+                nT_Thue_Nt = nT_Thue_Nt + Dt_DetailVaTTmp.Rows(i).Item("T_Thue_NT")
+                nT_Thue = nT_Thue + Dt_DetailVaTTmp.Rows(i).Item("T_Thue")
+            Next
+            TxtT_thue_NT.Double = nT_Thue_Nt
 
-        ''    nT_Thue_Nt = CyberSupport.V_Round(nTien_Hang_NT * nThue_Suat / 100, M_R_TIEN_NT)
-        ''    nT_Thue = CyberSupport.V_Round(nTien_Hang * nThue_Suat / 100, M_R_TIEN_NT)
-        ''    TxtT_thue_NT.Double = nT_Thue_Nt
-        ''    TxtT_Thue.Double = nT_Thue
-        ''Else
-        ''    nT_Thue_Nt = 0
-        ''    nT_Thue = 0
-        ''    For i As Integer = 0 To Dt_DetailVaTTmp.Rows.Count - 1
-        ''        nT_Thue_Nt = nT_Thue_Nt + Dt_DetailVaTTmp.Rows(i).Item("T_Thue_NT")
-        ''        nT_Thue = nT_Thue + Dt_DetailVaTTmp.Rows(i).Item("T_Thue")
-        ''    Next
-        ''    TxtT_thue_NT.Double = nT_Thue_Nt
-        ''    TxtT_Thue.Double = nT_Thue
-        ''End If
+            TxtT_Thue.Double = nT_Thue
+        End If
     End Sub
     Private Sub V_Tinh_Toan(ByVal iRow As Integer)
         Dim nTy_Gia As Decimal = V_GetTyGia()

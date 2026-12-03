@@ -125,6 +125,7 @@ Partial Class PNA
         Me.ChkNonVAT = New System.Windows.Forms.CheckBox()
         Me.CbbMa_TTCP_H = New System.Windows.Forms.ComboBox()
         Me.LabMa_TTCP_H = New System.Windows.Forms.Label()
+        Me.ChkIs_HDVS = New System.Windows.Forms.CheckBox()
         CType(Me.PopupMenuMaster, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Detail, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DetailGRV, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -1831,10 +1832,24 @@ Partial Class PNA
         Me.LabMa_TTCP_H.Text = "TTCP"
         Me.LabMa_TTCP_H.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         '
+        'ChkIs_HDVS
+        '
+        Me.ChkIs_HDVS.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.ChkIs_HDVS.AutoSize = True
+        Me.ChkIs_HDVS.Location = New System.Drawing.Point(564, 60)
+        Me.ChkIs_HDVS.Name = "ChkIs_HDVS"
+        Me.ChkIs_HDVS.Size = New System.Drawing.Size(103, 17)
+        Me.ChkIs_HDVS.TabIndex = 2165
+        Me.ChkIs_HDVS.TabStop = False
+        Me.ChkIs_HDVS.Tag = "Detail tax"
+        Me.ChkIs_HDVS.Text = "Hóa đơn về sau"
+        Me.ChkIs_HDVS.UseVisualStyleBackColor = True
+        '
         'PNA
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.ClientSize = New System.Drawing.Size(1001, 589)
+        Me.Controls.Add(Me.ChkIs_HDVS)
         Me.Controls.Add(Me.LabMa_TTCP_H)
         Me.Controls.Add(Me.CbbMa_TTCP_H)
         Me.Controls.Add(Me.ChkNonVAT)
@@ -2053,6 +2068,7 @@ Partial Class PNA
         Me.Controls.SetChildIndex(Me.ChkNonVAT, 0)
         Me.Controls.SetChildIndex(Me.CbbMa_TTCP_H, 0)
         Me.Controls.SetChildIndex(Me.LabMa_TTCP_H, 0)
+        Me.Controls.SetChildIndex(Me.ChkIs_HDVS, 0)
         CType(Me.PopupMenuMaster, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Detail, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DetailGRV, System.ComponentModel.ISupportInitialize).EndInit()
@@ -2174,5 +2190,5 @@ Partial Class PNA
     Friend WithEvents ChkNonVAT As System.Windows.Forms.CheckBox
     Friend WithEvents CbbMa_TTCP_H As System.Windows.Forms.ComboBox
     Friend WithEvents LabMa_TTCP_H As System.Windows.Forms.Label
-
+    Friend WithEvents ChkIs_HDVS As CheckBox
 End Class
