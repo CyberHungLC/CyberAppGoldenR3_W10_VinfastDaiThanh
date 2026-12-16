@@ -277,6 +277,11 @@ Public Class PXK
         '--KH
         AddHandler TxtMa_Kh.CyberValiting, AddressOf V_Ma_KH
         AddHandler TxtMa_Kh.CyberLeave, AddressOf L_Ma_KH
+
+        '--KH
+        AddHandler TxtMa_KTV_H.CyberValiting, AddressOf V_Ma_KTV_H
+        AddHandler TxtMa_KTV_H.CyberLeave, AddressOf L_Ma_KTV_H
+
         AddHandler TxtDia_Chi.Leave, AddressOf L_Dia_Chi
         '----------------------------------------------------------------------------------------------------------
         AddHandler TxtLenh_SO.Leave, AddressOf L_Lenh_So
@@ -450,6 +455,29 @@ Public Class PXK
     Private Sub L_Dia_Chi(ByVal sender As Object, ByVal e As System.EventArgs)
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
         TxtDia_Chi.Text = CyberInput.GetDia_Chi(TxtMa_Kh.Text, TxtDia_Chi.Text, M_Ma_CT, M_Mode, AppConn, CyberSmlib, CyberSmodb)
+    End Sub
+#End Region
+#Region "Valid --- Ma_KTV_H"
+    Private Sub V_Ma_KTV_H(ByVal sender As System.Object, ByVal e As System.ComponentModel.CancelEventArgs)
+        If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
+        TxtMa_KTV_H.V_LookUp(M_LAN, M_Para, osysvar, AppConn, DsLookup, "Ma_HS", "DMKTV", "1=1", "1=1")
+    End Sub
+    Private Sub L_Ma_KTV_H(ByVal sender As System.Object, ByVal e As System.ComponentModel.CancelEventArgs)
+        If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
+        If TxtMa_KTV_H.Text = "" Then
+            TxtTen_KTV_H.Text = ""
+            Exit Sub
+        End If
+        DrReturn = TxtMa_KTV_H.GetRowsSelectData(True)
+        If Not DrReturn Is Nothing Then
+            TxtMa_KTV_H.Text = DrReturn.Item("Ma_HS")
+            TxtTen_KTV_H.Text = DrReturn.Item("Ten_HS")
+            If txtOng_ba.Text.Trim = "" Then If DrReturn.Table.Columns.Contains("Ten_HS") Then txtOng_ba.Text = DrReturn.Item("Ten_HS")
+        Else
+            TxtMa_KTV_H.Text = ""
+            TxtTen_KTV_H.Text = ""
+            Exit Sub
+        End If
     End Sub
 #End Region
 #Region "Lenh/SO/Po/Ro/Vt"

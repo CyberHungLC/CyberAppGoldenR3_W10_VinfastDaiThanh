@@ -48,6 +48,10 @@ Public Class Sys
             Case "CP_BCRO_012".Trim.ToUpper
                 _Return = New BCRO_012
 
+            Case "CP_BCDV_004".Trim.ToUpper
+                _Return = New BCDV_004
+            Case "CP_BCDV_005".Trim.ToUpper
+                _Return = New BCDV_005
             Case Else
                 _Return = Nothing
         End Select

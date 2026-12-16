@@ -164,6 +164,12 @@
     <Compile Include="RO\BCDV_002.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="RO\BCDV_005.designer.vb">
+      <DependentUpon>BCDV_005.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RO\BCDV_005.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RO\BCRO_012.designer.vb">
       <DependentUpon>BCRO_012.vb</DependentUpon>
     </Compile>
@@ -186,6 +192,12 @@
       <DependentUpon>BCRO_011.vb</DependentUpon>
     </Compile>
     <Compile Include="RO\BCRO_011.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RO\BCDV_004.designer.vb">
+      <DependentUpon>BCDV_004.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RO\BCDV_004.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RO\RODTDVNGAY.designer.vb">
@@ -288,6 +300,9 @@
     <EmbeddedResource Include="RO\BCDV_002.resx">
       <DependentUpon>BCDV_002.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RO\BCDV_005.resx">
+      <DependentUpon>BCDV_005.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RO\BCRO_012.resx">
       <DependentUpon>BCRO_012.vb</DependentUpon>
     </EmbeddedResource>
@@ -299,6 +314,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="RO\BCRO_011.resx">
       <DependentUpon>BCRO_011.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RO\BCDV_004.resx">
+      <DependentUpon>BCDV_004.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RO\RODTDVNGAY.resx">
       <DependentUpon>RODTDVNGAY.vb</DependentUpon>

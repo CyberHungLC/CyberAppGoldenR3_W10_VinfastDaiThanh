@@ -295,10 +295,6 @@
         CyberSmodb.AddValueToRow(Me.DrNew, Me)
         If Not CyberSmlistSys.SaveToSQLOfList(Appconn, oSysvar, Me, CyberSmodb, CyberSmlib, CyberSupport) Then Exit Sub
         MyBase.V_Save(sender, e) '// khong xoa doan nay
-
-        ' Khi tạo mới đồng thời lưu tài khoản
-        Dim IS_Tao_V As Integer = If(ChkTao_Vat.Checked, 1, 0)
-        Dim Dstmp As DataSet = CyberSmlib.SQLExcuteStoreProcedure(Appconn, "CP_DMCCTOVAT", Me.Mode.Trim + "#" + TxtMa_Cc.Text.Trim + "#" + IS_Tao_V.ToString + "#" + M_Ma_Dvcs + "#" + M_User_Name)
     End Sub
     Protected Overrides Sub V_Exit(ByVal sender As Object, ByVal e As System.EventArgs)        ''// Su ly truoc khi thoat truong trinh viet vao day
         MyBase.V_Exit(sender, e) '// khong xoa doan nay

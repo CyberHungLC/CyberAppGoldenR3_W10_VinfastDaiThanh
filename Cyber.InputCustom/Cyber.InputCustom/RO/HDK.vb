@@ -799,11 +799,24 @@
     Dim CyberColor As New Cyber.Color.Sys
     Private Sub DetailGRVVT_RowCellStyle(ByVal sender As System.Object, ByVal e As DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs)
         CyberSupport.DetailGRV_RowCellStyle2(sender, e, DetailGRVVt, Dt_DetailTmp, Me.Font, "Bold", "BackColor", "BackColor2", "Forecolor", "Underline", "Italic", CyberColor)
+
+        'If CoCK_I(DetailGRVVt, e.RowHandle) Then e.Appearance.BackColor = System.Drawing.Color.LightYellow
     End Sub
     Private Sub DetailGRVCV_RowCellStyle(ByVal sender As System.Object, ByVal e As DevExpress.XtraGrid.Views.Grid.RowCellStyleEventArgs)
         CyberSupport.DetailGRV_RowCellStyle2(sender, e, DetailGRVCv, Dt_DetailCvTmp, Me.Font, "Bold", "BackColor", "BackColor2", "Forecolor", "Underline", "Italic", CyberColor)
     End Sub
 
+    '#Region "Màu dòng - có CK_I"
+    '    ' Dòng có chiết khấu (CK_I <> 0) thì tô màu
+    '    Private Function CoCK_I(ByVal grv As DevExpress.XtraGrid.Views.Grid.GridView, ByVal rowHandle As Integer) As Boolean
+    '        If rowHandle < 0 Then Return False
+    '        Dim dr As DataRow = grv.GetDataRow(rowHandle)
+    '        If dr Is Nothing OrElse dr.RowState = DataRowState.Deleted Then Return False
+    '        If Not dr.Table.Columns.Contains("CK_I") Then Return False
+    '        If IsDBNull(dr.Item("CK_I")) Then Return False
+    '        Return Convert.ToDecimal(dr.Item("CK_I")) <> 0
+    '    End Function
+    '#End Region
 
     Private Sub VisibleColumnMa_NT()
         'If TxtMa_NT.Text.Trim = "" Or TxtMa_NT.Text.Trim.ToUpper = osysvar("M_Ma_NT0").ToString.Trim.ToUpper Then
@@ -1432,6 +1445,11 @@ _KT:
         If V_IsFieldExist("Ma_Kx", Dr) Then
             If Not Dr.Item("Ma_Kx").ToString.Trim.Trim = "" Then TxtMa_Kx.Text = Dr.Item("Ma_Kx").ToString.Trim
             TxtTen_Kx.Text = CyberSmodb.SQLGetvalue(AppConn, "Ten_Kx", "DmKx", "Ma_Kx = N'" + TxtMa_Kx.Text.Trim + "'", CyberSmlib)
+        End If
+
+        If V_IsFieldExist("Ma_Doi", Dr) Then
+            If Not Dr.Item("Ma_Doi").ToString.Trim = "" Then TxtMa_Doi.Text = Dr.Item("Ma_Doi").ToString.Trim
+            TxtTen_Doi.Text = CyberSmodb.SQLGetvalue(AppConn, "Ten_Doi", "DMDoiXe", "Ma_Doi = N'" + TxtMa_Doi.Text.Trim + "'", CyberSmlib)
         End If
 
         If M_Mode = "M" And V_IsFieldExist("So_Km", Dr) And Is_Xe = "1" Then TxtSo_Km_Cu.Double = Dr.Item("So_Km")
@@ -2870,6 +2888,7 @@ _KT:
         _Ma_kho_i = DrReturn("Ma_kho").ToString.Trim
         _Thue_Suat = DrReturn("Thue_Suat").ToString.Trim
         '-----------------------------------------------------------------------------------------------------------
+
         Dv_DetailTmp.Item(iRow).BeginEdit()
         Dv_DetailTmp.Item(iRow).Item("Ma_Vt") = _Ma_VT
         Dv_DetailTmp.Item(iRow).Item("Ten_vt") = _Ten_VT
@@ -2891,6 +2910,7 @@ _KT:
         '-----------------------------------------------------------------------------------------------------------
         V_SetSD(iRow)
         DetailGRVVt.UpdateCurrentRow()
+        V_CanhBao_VT_GiamGia(iRow)   ' <-- thêm
     End Sub
     Private Sub V_Ten_Vt3(ByVal sender As System.Object, ByVal e As System.EventArgs)
         If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
@@ -2907,6 +2927,36 @@ _KT:
         DetailGRVVt.UpdateCurrentRow()
     End Sub
 #End Region
+
+#Region "Cảnh báo vật tư chiết khấu thấp"
+    Private Sub V_CanhBao_VT_GiamGia(ByVal iRow As Integer)
+        If Not (M_Mode = "M" Or M_Mode = "S") Then Exit Sub
+        If iRow < 0 Then Exit Sub
+
+
+        Dim _Ma_Vt As String = Dv_DetailTmp.Item(iRow).Item("Ma_Vt").ToString.Trim
+        If _Ma_Vt = "" Then Exit Sub
+        Dim _Ngay_Ct As Date = TxtNgay_Ct.Value
+
+        Dim DsTmp As DataSet = CyberSmlib.SQLExcuteStoreProcedure(AppConn, "CP_CheckDMVTCK_Thap",
+                                _Ngay_Ct.ToString("yyyyMMdd") & "#" & M_Ma_CT.Trim & "#" & M_Stt_Rec & "#" & M_Mode & "#" &
+                                _Ma_Vt & "#" & TxtMa_Dvcs.Text.Trim & "#" & M_User_Name.Trim)
+        For i As Integer = 0 To DsTmp.Tables.Count - 1
+            CyberSmodb.SetNotNullTable(DsTmp.Tables(i))
+        Next
+        ' Bảng thông báo (Status, Msg, Note)
+        For i As Integer = 0 To DsTmp.Tables.Count - 1
+            CyberSmodb.SetNotNullTable(DsTmp.Tables(i))
+        Next
+        If Not CyberSupport.V_MsgChk(DsTmp.Tables(0), SysVar, M_LAN) Or DsTmp.Tables.Count < 1 Then
+            DsTmp.Dispose()
+            Exit Sub
+        End If
+
+        DsTmp.Dispose()
+    End Sub
+#End Region
+
 #Region "Ma_CvVt"
     Private Sub V_Ma_CvVt(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyEventArgs)
         CyberSupport.V_Lookup("Ma_Cv", "DmCv", "1=1", "1=1", M_Mode, M_Ma_CT, M_LAN, M_Para, osysvar, AppConn, DsLookup, sender)

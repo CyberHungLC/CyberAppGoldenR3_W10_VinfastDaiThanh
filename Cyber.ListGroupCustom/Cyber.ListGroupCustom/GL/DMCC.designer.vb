@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class DMCC
     Inherits Cyber.From.FrmList
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         If disposing AndAlso components IsNot Nothing Then
             components.Dispose()
@@ -17,7 +17,7 @@ Partial Class DMCC
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.LabMa_CC = New System.Windows.Forms.Label()
         Me.TxtMa_Cc = New System.Windows.Forms.TextBox()
@@ -72,7 +72,6 @@ Partial Class DMCC
         Me.TxtSo_ky_PB = New ClsTextBox.txtSo_luong()
         Me.CbbLoai_Pb = New System.Windows.Forms.ComboBox()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.ChkTao_Vat = New System.Windows.Forms.CheckBox()
         CType(Me.TxtNh_CC1.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.TxtNh_CC2.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.TxtNh_CC3.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -667,7 +666,7 @@ Partial Class DMCC
         Me.TxtSl_max.ForeColor = System.Drawing.Color.Navy
         Me.TxtSl_max.InputMask = "### ### ### ###.#0"
         Me.TxtSl_max.Location = New System.Drawing.Point(634, 342)
-        Me.TxtSl_max.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.TxtSl_max.Margin = New System.Windows.Forms.Padding(2)
         Me.TxtSl_max.MaxWholeDigits = 14
         Me.TxtSl_max.Name = "TxtSl_max"
         Me.TxtSl_max.RangeMax = 1.7976931348623157E+308R
@@ -684,7 +683,7 @@ Partial Class DMCC
         Me.TxtSl_min.ForeColor = System.Drawing.Color.Navy
         Me.TxtSl_min.InputMask = "### ### ### ###.#0"
         Me.TxtSl_min.Location = New System.Drawing.Point(381, 342)
-        Me.TxtSl_min.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.TxtSl_min.Margin = New System.Windows.Forms.Padding(2)
         Me.TxtSl_min.MaxWholeDigits = 14
         Me.TxtSl_min.Name = "TxtSl_min"
         Me.TxtSl_min.RangeMax = 1.7976931348623157E+308R
@@ -723,7 +722,7 @@ Partial Class DMCC
         Me.TxtSo_ky_PB.ForeColor = System.Drawing.Color.Navy
         Me.TxtSo_ky_PB.InputMask = "### ### ### ###"
         Me.TxtSo_ky_PB.Location = New System.Drawing.Point(110, 340)
-        Me.TxtSo_ky_PB.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.TxtSo_ky_PB.Margin = New System.Windows.Forms.Padding(2)
         Me.TxtSo_ky_PB.MaxWholeDigits = 11
         Me.TxtSo_ky_PB.Name = "TxtSo_ky_PB"
         Me.TxtSo_ky_PB.RangeMax = 1.7976931348623157E+308R
@@ -735,7 +734,7 @@ Partial Class DMCC
         'CbbLoai_Pb
         '
         Me.CbbLoai_Pb.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.CbbLoai_Pb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.CbbLoai_Pb.Font = New System.Drawing.Font("Tahoma", 8.25!)
         Me.CbbLoai_Pb.ForeColor = System.Drawing.Color.Navy
@@ -754,22 +753,11 @@ Partial Class DMCC
         Me.Label5.Tag = "Allocated by"
         Me.Label5.Text = "Kỳ phân bổ theo"
         '
-        'ChkTao_Vat
-        '
-        Me.ChkTao_Vat.AutoSize = True
-        Me.ChkTao_Vat.Location = New System.Drawing.Point(285, 431)
-        Me.ChkTao_Vat.Name = "ChkTao_Vat"
-        Me.ChkTao_Vat.Size = New System.Drawing.Size(102, 17)
-        Me.ChkTao_Vat.TabIndex = 447
-        Me.ChkTao_Vat.Text = "Tạo danh mục V"
-        Me.ChkTao_Vat.UseVisualStyleBackColor = True
-        '
         'DMCC
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(784, 454)
-        Me.Controls.Add(Me.ChkTao_Vat)
         Me.Controls.Add(Me.CbbLoai_Pb)
         Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.TxtSo_ky_PB)
@@ -878,14 +866,13 @@ Partial Class DMCC
         Me.Controls.SetChildIndex(Me.TxtSl_min, 0)
         Me.Controls.SetChildIndex(Me.TxtSl_max, 0)
         Me.Controls.SetChildIndex(Me.TxtSo_ky_PB, 0)
+        Me.Controls.SetChildIndex(Me.Label5, 0)
+        Me.Controls.SetChildIndex(Me.CbbLoai_Pb, 0)
         Me.Controls.SetChildIndex(Me.GroupBoxLine, 0)
         Me.Controls.SetChildIndex(Me.TxtMa_Dvcs, 0)
         Me.Controls.SetChildIndex(Me.ChkActi, 0)
         Me.Controls.SetChildIndex(Me.ButtExit, 0)
         Me.Controls.SetChildIndex(Me.ButtOK, 0)
-        Me.Controls.SetChildIndex(Me.Label5, 0)
-        Me.Controls.SetChildIndex(Me.CbbLoai_Pb, 0)
-        Me.Controls.SetChildIndex(Me.ChkTao_Vat, 0)
         CType(Me.TxtNh_CC1.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.TxtNh_CC2.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.TxtNh_CC3.Properties, System.ComponentModel.ISupportInitialize).EndInit()
@@ -953,6 +940,4 @@ Partial Class DMCC
     Friend WithEvents TxtSo_ky_PB As ClsTextBox.txtSo_luong
     Friend WithEvents CbbLoai_Pb As System.Windows.Forms.ComboBox
     Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents ChkTao_Vat As System.Windows.Forms.CheckBox
-
 End Class

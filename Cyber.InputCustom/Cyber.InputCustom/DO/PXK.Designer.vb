@@ -71,6 +71,9 @@ Partial Class PXK
         Me.LabMa_TTCP_H = New System.Windows.Forms.Label()
         Me.CbbMa_TTCP_H = New System.Windows.Forms.ComboBox()
         Me.TxtTen_Kh_Lenh = New System.Windows.Forms.TextBox()
+        Me.TxtTen_KTV_H = New System.Windows.Forms.TextBox()
+        Me.TxtMa_KTV_H = New Cyber.SmLists.TxtLookup()
+        Me.Label1 = New System.Windows.Forms.Label()
         CType(Me.PopupMenuMaster, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.Detail, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DetailGRV, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,6 +81,7 @@ Partial Class PXK
         CType(Me.RepositoryItemTextEdit2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.TxtMa_Kh.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PopupMenuMasterGrid, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.TxtMa_KTV_H.Properties, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'CmdEdit
@@ -103,7 +107,7 @@ Partial Class PXK
         Me.CmdSave.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdSave.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdSave.Location = New System.Drawing.Point(-1, 460)
-        Me.CmdSave.TabIndex = 17
+        Me.CmdSave.TabIndex = 23
         '
         'CmdView
         '
@@ -116,12 +120,13 @@ Partial Class PXK
         Me.CmdView.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdView.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdView.Location = New System.Drawing.Point(478, 460)
-        Me.CmdView.TabIndex = 23
+        Me.CmdView.TabIndex = 29
         '
         'LabMa_Post
         '
         Me.LabMa_Post.ForeColor = System.Drawing.Color.Navy
         Me.LabMa_Post.Location = New System.Drawing.Point(11, 442)
+        Me.LabMa_Post.TabIndex = 18
         '
         'CmdSms
         '
@@ -134,7 +139,7 @@ Partial Class PXK
         Me.CmdSms.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdSms.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdSms.Location = New System.Drawing.Point(877, 460)
-        Me.CmdSms.TabIndex = 28
+        Me.CmdSms.TabIndex = 33
         '
         'CmdImport
         '
@@ -147,12 +152,12 @@ Partial Class PXK
         Me.CmdImport.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdImport.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdImport.Location = New System.Drawing.Point(921, 460)
-        Me.CmdImport.TabIndex = 29
+        Me.CmdImport.TabIndex = 34
         '
         'CbbMa_Post
         '
         Me.CbbMa_Post.Location = New System.Drawing.Point(80, 437)
-        Me.CbbMa_Post.TabIndex = 16
+        Me.CbbMa_Post.TabIndex = 19
         '
         'CmdExit
         '
@@ -165,7 +170,7 @@ Partial Class PXK
         Me.CmdExit.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdExit.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdExit.Location = New System.Drawing.Point(637, 460)
-        Me.CmdExit.TabIndex = 25
+        Me.CmdExit.TabIndex = 31
         '
         'CmdSearch
         '
@@ -178,7 +183,7 @@ Partial Class PXK
         Me.CmdSearch.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdSearch.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdSearch.Location = New System.Drawing.Point(558, 460)
-        Me.CmdSearch.TabIndex = 24
+        Me.CmdSearch.TabIndex = 30
         '
         'CmdCopy
         '
@@ -191,7 +196,7 @@ Partial Class PXK
         Me.CmdCopy.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdCopy.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdCopy.Location = New System.Drawing.Point(399, 460)
-        Me.CmdCopy.TabIndex = 22
+        Me.CmdCopy.TabIndex = 28
         '
         'CmdDelete
         '
@@ -204,7 +209,7 @@ Partial Class PXK
         Me.CmdDelete.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdDelete.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdDelete.Location = New System.Drawing.Point(319, 460)
-        Me.CmdDelete.TabIndex = 21
+        Me.CmdDelete.TabIndex = 27
         '
         'CmdPrint
         '
@@ -217,7 +222,7 @@ Partial Class PXK
         Me.CmdPrint.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdPrint.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdPrint.Location = New System.Drawing.Point(159, 460)
-        Me.CmdPrint.TabIndex = 19
+        Me.CmdPrint.TabIndex = 25
         '
         'CmdNew
         '
@@ -230,7 +235,7 @@ Partial Class PXK
         Me.CmdNew.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdNew.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdNew.Location = New System.Drawing.Point(79, 460)
-        Me.CmdNew.TabIndex = 18
+        Me.CmdNew.TabIndex = 24
         '
         'CmdCancel
         '
@@ -243,7 +248,7 @@ Partial Class PXK
         Me.CmdCancel.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdCancel.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdCancel.Location = New System.Drawing.Point(239, 460)
-        Me.CmdCancel.TabIndex = 20
+        Me.CmdCancel.TabIndex = 26
         '
         'CmdPhan_Bo
         '
@@ -256,7 +261,7 @@ Partial Class PXK
         Me.CmdPhan_Bo.AppearanceDisabled.ForeColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.CmdPhan_Bo.AppearanceDisabled.Options.UseForeColor = True
         Me.CmdPhan_Bo.Location = New System.Drawing.Point(816, 459)
-        Me.CmdPhan_Bo.TabIndex = 27
+        Me.CmdPhan_Bo.TabIndex = 32
         '
         'TxtUser_id
         '
@@ -294,8 +299,8 @@ Partial Class PXK
         Me.TxtDia_Chi.ForeColor = System.Drawing.Color.Navy
         Me.TxtDia_Chi.Location = New System.Drawing.Point(80, 129)
         Me.TxtDia_Chi.Name = "TxtDia_Chi"
-        Me.TxtDia_Chi.Size = New System.Drawing.Size(522, 20)
-        Me.TxtDia_Chi.TabIndex = 12
+        Me.TxtDia_Chi.Size = New System.Drawing.Size(476, 20)
+        Me.TxtDia_Chi.TabIndex = 11
         '
         'TxtMa_Quyen
         '
@@ -356,10 +361,10 @@ Partial Class PXK
         Me.txtDien_giai.BackColor = System.Drawing.Color.White
         Me.txtDien_giai.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.txtDien_giai.ForeColor = System.Drawing.Color.Navy
-        Me.txtDien_giai.Location = New System.Drawing.Point(670, 107)
+        Me.txtDien_giai.Location = New System.Drawing.Point(627, 129)
         Me.txtDien_giai.Name = "txtDien_giai"
-        Me.txtDien_giai.Size = New System.Drawing.Size(296, 20)
-        Me.txtDien_giai.TabIndex = 14
+        Me.txtDien_giai.Size = New System.Drawing.Size(339, 20)
+        Me.txtDien_giai.TabIndex = 15
         '
         'LabDien_Giai
         '
@@ -368,7 +373,7 @@ Partial Class PXK
         Me.LabDien_Giai.BackColor = System.Drawing.Color.Transparent
         Me.LabDien_Giai.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.LabDien_Giai.ForeColor = System.Drawing.Color.Navy
-        Me.LabDien_Giai.Location = New System.Drawing.Point(605, 111)
+        Me.LabDien_Giai.Location = New System.Drawing.Point(562, 132)
         Me.LabDien_Giai.Margin = New System.Windows.Forms.Padding(0)
         Me.LabDien_Giai.Name = "LabDien_Giai"
         Me.LabDien_Giai.Size = New System.Drawing.Size(33, 13)
@@ -396,10 +401,10 @@ Partial Class PXK
         Me.txtOng_ba.BackColor = System.Drawing.Color.White
         Me.txtOng_ba.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.txtOng_ba.ForeColor = System.Drawing.Color.Navy
-        Me.txtOng_ba.Location = New System.Drawing.Point(670, 86)
+        Me.txtOng_ba.Location = New System.Drawing.Point(627, 108)
         Me.txtOng_ba.Name = "txtOng_ba"
-        Me.txtOng_ba.Size = New System.Drawing.Size(296, 20)
-        Me.txtOng_ba.TabIndex = 13
+        Me.txtOng_ba.Size = New System.Drawing.Size(339, 20)
+        Me.txtOng_ba.TabIndex = 14
         '
         'LabOng_ba
         '
@@ -408,7 +413,7 @@ Partial Class PXK
         Me.LabOng_ba.BackColor = System.Drawing.Color.Transparent
         Me.LabOng_ba.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
         Me.LabOng_ba.ForeColor = System.Drawing.Color.Navy
-        Me.LabOng_ba.Location = New System.Drawing.Point(605, 89)
+        Me.LabOng_ba.Location = New System.Drawing.Point(562, 112)
         Me.LabOng_ba.Margin = New System.Windows.Forms.Padding(0)
         Me.LabOng_ba.Name = "LabOng_ba"
         Me.LabOng_ba.Size = New System.Drawing.Size(62, 13)
@@ -485,7 +490,7 @@ Partial Class PXK
         Me.TxtTy_Gia.RangeMin = -1.7976931348623157E+308R
         Me.TxtTy_Gia.ReadOnly = True
         Me.TxtTy_Gia.Size = New System.Drawing.Size(91, 21)
-        Me.TxtTy_Gia.TabIndex = 8
+        Me.TxtTy_Gia.TabIndex = 6
         Me.TxtTy_Gia.Text = "22 500.01"
         Me.TxtTy_Gia.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -541,7 +546,7 @@ Partial Class PXK
         Me.TxtMa_NT.Location = New System.Drawing.Point(875, 34)
         Me.TxtMa_NT.Name = "TxtMa_NT"
         Me.TxtMa_NT.Size = New System.Drawing.Size(91, 21)
-        Me.TxtMa_NT.TabIndex = 7
+        Me.TxtMa_NT.TabIndex = 5
         Me.TxtMa_NT.TabStop = False
         '
         'Detail
@@ -551,13 +556,13 @@ Partial Class PXK
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Detail.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
         Me.Detail.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Detail.Location = New System.Drawing.Point(2, 152)
+        Me.Detail.Location = New System.Drawing.Point(2, 170)
         Me.Detail.LookAndFeel.SkinName = "Office 2010 Blue"
         Me.Detail.MainView = Me.DetailGRV
         Me.Detail.Name = "Detail"
         Me.Detail.RepositoryItems.AddRange(New DevExpress.XtraEditors.Repository.RepositoryItem() {Me.RepositoryItemTextEdit1, Me.RepositoryItemTextEdit2})
-        Me.Detail.Size = New System.Drawing.Size(964, 282)
-        Me.Detail.TabIndex = 15
+        Me.Detail.Size = New System.Drawing.Size(964, 264)
+        Me.Detail.TabIndex = 17
         Me.Detail.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.DetailGRV})
         '
         'DetailGRV
@@ -617,8 +622,8 @@ Partial Class PXK
         Me.TxtTen_kh.Location = New System.Drawing.Point(197, 108)
         Me.TxtTen_kh.Name = "TxtTen_kh"
         Me.TxtTen_kh.ReadOnly = True
-        Me.TxtTen_kh.Size = New System.Drawing.Size(405, 20)
-        Me.TxtTen_kh.TabIndex = 155
+        Me.TxtTen_kh.Size = New System.Drawing.Size(359, 20)
+        Me.TxtTen_kh.TabIndex = 10
         Me.TxtTen_kh.TabStop = False
         '
         'TxtMa_Kh
@@ -637,7 +642,7 @@ Partial Class PXK
         Me.TxtMa_Kh.Properties.Appearance.Options.UseForeColor = True
         Me.TxtMa_Kh.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard
         Me.TxtMa_Kh.Size = New System.Drawing.Size(116, 20)
-        Me.TxtMa_Kh.TabIndex = 11
+        Me.TxtMa_Kh.TabIndex = 9
         Me.TxtMa_Kh.Table_Name = ""
         '
         'GroupBoxLine
@@ -665,7 +670,7 @@ Partial Class PXK
         Me.TxtT_Tien_NT.RangeMin = -1.7976931348623157E+308R
         Me.TxtT_Tien_NT.ReadOnly = True
         Me.TxtT_Tien_NT.Size = New System.Drawing.Size(119, 20)
-        Me.TxtT_Tien_NT.TabIndex = 158
+        Me.TxtT_Tien_NT.TabIndex = 21
         Me.TxtT_Tien_NT.Text = "1.0"
         Me.TxtT_Tien_NT.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -684,7 +689,7 @@ Partial Class PXK
         Me.TxtT_Tien.RangeMin = -1.7976931348623157E+308R
         Me.TxtT_Tien.ReadOnly = True
         Me.TxtT_Tien.Size = New System.Drawing.Size(119, 20)
-        Me.TxtT_Tien.TabIndex = 159
+        Me.TxtT_Tien.TabIndex = 22
         Me.TxtT_Tien.Text = "1.0"
         Me.TxtT_Tien.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -739,11 +744,11 @@ Partial Class PXK
         Me.ChkPx_Gia_DD.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ChkPx_Gia_DD.AutoSize = True
         Me.ChkPx_Gia_DD.BackColor = System.Drawing.SystemColors.Control
-        Me.ChkPx_Gia_DD.Location = New System.Drawing.Point(681, 129)
+        Me.ChkPx_Gia_DD.Location = New System.Drawing.Point(684, 151)
         Me.ChkPx_Gia_DD.Name = "ChkPx_Gia_DD"
         Me.ChkPx_Gia_DD.RightToLeft = System.Windows.Forms.RightToLeft.Yes
         Me.ChkPx_Gia_DD.Size = New System.Drawing.Size(282, 17)
-        Me.ChkPx_Gia_DD.TabIndex = 167
+        Me.ChkPx_Gia_DD.TabIndex = 16
         Me.ChkPx_Gia_DD.TabStop = False
         Me.ChkPx_Gia_DD.Tag = "Output directly price for material in avg method"
         Me.ChkPx_Gia_DD.Text = "Xuất theo giá đích danh cho vật tư tính giá trung bình"
@@ -771,7 +776,7 @@ Partial Class PXK
         Me.TxtLenh_Ro.Location = New System.Drawing.Point(80, 86)
         Me.TxtLenh_Ro.Name = "TxtLenh_Ro"
         Me.TxtLenh_Ro.Size = New System.Drawing.Size(116, 21)
-        Me.TxtLenh_Ro.TabIndex = 9
+        Me.TxtLenh_Ro.TabIndex = 7
         Me.TxtLenh_Ro.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LabLenh_PO
@@ -857,7 +862,7 @@ Partial Class PXK
         Me.TxtT_SO_LUONG.RangeMin = -1.7976931348623157E+308R
         Me.TxtT_SO_LUONG.ReadOnly = True
         Me.TxtT_SO_LUONG.Size = New System.Drawing.Size(75, 20)
-        Me.TxtT_SO_LUONG.TabIndex = 174
+        Me.TxtT_SO_LUONG.TabIndex = 20
         Me.TxtT_SO_LUONG.Text = "0.0"
         Me.TxtT_SO_LUONG.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -878,7 +883,7 @@ Partial Class PXK
         '
         Me.Label4.AutoSize = True
         Me.Label4.ForeColor = System.Drawing.Color.Navy
-        Me.Label4.Location = New System.Drawing.Point(322, 90)
+        Me.Label4.Location = New System.Drawing.Point(322, 89)
         Me.Label4.Margin = New System.Windows.Forms.Padding(0)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(42, 13)
@@ -891,11 +896,11 @@ Partial Class PXK
         Me.TxtMa_Xe.BackColor = System.Drawing.Color.White
         Me.TxtMa_Xe.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.TxtMa_Xe.ForeColor = System.Drawing.Color.Navy
-        Me.TxtMa_Xe.Location = New System.Drawing.Point(373, 87)
+        Me.TxtMa_Xe.Location = New System.Drawing.Point(373, 86)
         Me.TxtMa_Xe.Name = "TxtMa_Xe"
         Me.TxtMa_Xe.ReadOnly = True
         Me.TxtMa_Xe.Size = New System.Drawing.Size(144, 20)
-        Me.TxtMa_Xe.TabIndex = 10
+        Me.TxtMa_Xe.TabIndex = 8
         Me.TxtMa_Xe.TabStop = False
         Me.TxtMa_Xe.Tag = ""
         '
@@ -953,14 +958,62 @@ Partial Class PXK
         Me.TxtTen_Kh_Lenh.Name = "TxtTen_Kh_Lenh"
         Me.TxtTen_Kh_Lenh.ReadOnly = True
         Me.TxtTen_Kh_Lenh.Size = New System.Drawing.Size(387, 44)
-        Me.TxtTen_Kh_Lenh.TabIndex = 2166
+        Me.TxtTen_Kh_Lenh.TabIndex = 4
         Me.TxtTen_Kh_Lenh.TabStop = False
+        '
+        'TxtTen_KTV_H
+        '
+        Me.TxtTen_KTV_H.BackColor = System.Drawing.Color.White
+        Me.TxtTen_KTV_H.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
+        Me.TxtTen_KTV_H.ForeColor = System.Drawing.Color.Navy
+        Me.TxtTen_KTV_H.Location = New System.Drawing.Point(729, 86)
+        Me.TxtTen_KTV_H.Name = "TxtTen_KTV_H"
+        Me.TxtTen_KTV_H.ReadOnly = True
+        Me.TxtTen_KTV_H.Size = New System.Drawing.Size(237, 20)
+        Me.TxtTen_KTV_H.TabIndex = 13
+        Me.TxtTen_KTV_H.TabStop = False
+        '
+        'TxtMa_KTV_H
+        '
+        Me.TxtMa_KTV_H._ActilookupPopup = False
+        Me.TxtMa_KTV_H.CyberActilookupPopup = True
+        Me.TxtMa_KTV_H.Dv_ListDetail = Nothing
+        Me.TxtMa_KTV_H.Dv_Master = Nothing
+        Me.TxtMa_KTV_H.FilterClient = ""
+        Me.TxtMa_KTV_H.FilterSQL = ""
+        Me.TxtMa_KTV_H.Location = New System.Drawing.Point(627, 86)
+        Me.TxtMa_KTV_H.Name = "TxtMa_KTV_H"
+        Me.TxtMa_KTV_H.Properties.Appearance.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
+        Me.TxtMa_KTV_H.Properties.Appearance.ForeColor = System.Drawing.Color.Navy
+        Me.TxtMa_KTV_H.Properties.Appearance.Options.UseFont = True
+        Me.TxtMa_KTV_H.Properties.Appearance.Options.UseForeColor = True
+        Me.TxtMa_KTV_H.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.Standard
+        Me.TxtMa_KTV_H.Size = New System.Drawing.Size(96, 20)
+        Me.TxtMa_KTV_H.TabIndex = 12
+        Me.TxtMa_KTV_H.Table_Name = ""
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
+        Me.Label1.ForeColor = System.Drawing.Color.Navy
+        Me.Label1.Location = New System.Drawing.Point(562, 89)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(0)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(55, 13)
+        Me.Label1.TabIndex = 2168
+        Me.Label1.Tag = "Cus code"
+        Me.Label1.Text = "KTV nhận"
         '
         'PXK
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(968, 516)
+        Me.Controls.Add(Me.TxtTen_KTV_H)
+        Me.Controls.Add(Me.TxtMa_KTV_H)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.TxtTen_Kh_Lenh)
         Me.Controls.Add(Me.LabMa_TTCP_H)
         Me.Controls.Add(Me.CbbMa_TTCP_H)
@@ -1071,6 +1124,9 @@ Partial Class PXK
         Me.Controls.SetChildIndex(Me.CbbMa_TTCP_H, 0)
         Me.Controls.SetChildIndex(Me.LabMa_TTCP_H, 0)
         Me.Controls.SetChildIndex(Me.TxtTen_Kh_Lenh, 0)
+        Me.Controls.SetChildIndex(Me.Label1, 0)
+        Me.Controls.SetChildIndex(Me.TxtMa_KTV_H, 0)
+        Me.Controls.SetChildIndex(Me.TxtTen_KTV_H, 0)
         CType(Me.PopupMenuMaster, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.Detail, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.DetailGRV, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1078,6 +1134,7 @@ Partial Class PXK
         CType(Me.RepositoryItemTextEdit2, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.TxtMa_Kh.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PopupMenuMasterGrid, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.TxtMa_KTV_H.Properties, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1133,4 +1190,7 @@ Partial Class PXK
     Friend WithEvents LabMa_TTCP_H As System.Windows.Forms.Label
     Friend WithEvents CbbMa_TTCP_H As System.Windows.Forms.ComboBox
     Friend WithEvents TxtTen_Kh_Lenh As TextBox
+    Friend WithEvents TxtTen_KTV_H As TextBox
+    Friend WithEvents TxtMa_KTV_H As SmLists.TxtLookup
+    Friend WithEvents Label1 As Label
 End Class
